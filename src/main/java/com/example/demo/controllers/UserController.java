@@ -3,10 +3,12 @@ package com.example.demo.controllers;
 import com.example.demo.model.ApiResponse;
 import com.example.demo.model.User;
 import com.example.demo.service.UserService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import jakarta.validation.Valid;
 
 @RestController
 public class UserController {
@@ -16,7 +18,7 @@ public class UserController {
         this.userService = userService;
     }
     @PostMapping("/user")
-    public  String createUser(@RequestBody User user){
+    public  String createUser(@Valid @RequestBody User user){
         //return user;
         return  "Name is "+user.getName()+" Age is "+user.getAge();
     }
@@ -25,14 +27,17 @@ public class UserController {
     public User detailUser(@RequestBody User user){
         user.setName(user.getName().toUpperCase());
         return user;
-        //return  "Name is "+user.getName()+" Age is "+user.getAge();
     }
     @PostMapping("/userdetailusingservice")
-    public User detailUserUsingService(@RequestBody User user){
+    public User detailUserUsingService(@Valid @RequestBody User user){
         user.setName(user.getName().toUpperCase());
         return this.userService.createUser(user);
     }
-
+    @PostMapping("/users")
+    public ResponseEntity<?> createUserr(@Valid @RequestBody User user) {
+        User savedUser = this.userService.createUser(user);
+        return ResponseEntity.ok(savedUser);
+    }
     @GetMapping("users")
     public List<User> users(){
         return this.userService.getAllUsers();
@@ -43,20 +48,23 @@ public class UserController {
     public User getUser(@PathVariable Long id) {
         return userService.getUserById(id);
     }
+
     @PutMapping("updateuser/{id}")
-    public ApiResponse updateUser(@PathVariable Long id, @RequestBody User user){
+    public ApiResponse updateUser(@PathVariable Long id, @Valid  @RequestBody User user){
         return userService.updateUser(id,user);
     }
+   /* @PutMapping("updateuserdetail/{id}")
+    public ApiResponse updateUserDetail(@PathVariable Long id, @RequestBody User user){
+        return userService.updateUserDetail(id,user);
+    }*/
+
+
 
     @DeleteMapping("deleteuse/{id}")
     public String deleteUser(@PathVariable Long id){
         return userService.deleteUser(id);
     }
 
-    /*public ApiResponse searchUserByName(String name){
-        User user = this.userRepo.findByName(name);
-        return new ApiResponse("User found successfully", user);
-    }*/
     @GetMapping("/users/name/{name}")
     public List<User> getUsersByName(@PathVariable String name) {
         return userService.searchUserByName(name);
