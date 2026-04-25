@@ -1,8 +1,10 @@
 package com.example.demo.controllers;
 
+import com.example.demo.dto.UserResponseDto;
 import com.example.demo.model.ApiResponse;
 import com.example.demo.model.User;
 import com.example.demo.service.UserService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,15 +41,26 @@ public class UserController {
         return ResponseEntity.ok(savedUser);
     }
     @GetMapping("users")
-    public List<User> users(){
+    /*public List<User> users(){
         return this.userService.getAllUsers();
+    }*/
+    public ResponseEntity<Page<UserResponseDto>> users(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
+        return ResponseEntity.ok(this.userService.getAllUsers(page, size, sortBy, direction));
     }
-
-    // 👉 GET USER BY ID
-    @GetMapping("/users/{id}")
-    public User getUser(@PathVariable Long id) {
-        return userService.getUserById(id);
-    }
+        // 👉 GET USER BY ID
+        @GetMapping("/users/{id}")
+        public User getUser(@PathVariable Long id) {
+            return userService.getUserById(id);
+        }
+        /*public UserResponseDto getUser(@PathVariable Long id) {
+            System.out.println("Value: " + id);
+            return userService.getUserById(id);
+        }*/
 
     @PutMapping("updateuser/{id}")
     public ApiResponse updateUser(@PathVariable Long id, @Valid  @RequestBody User user){

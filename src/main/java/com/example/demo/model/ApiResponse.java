@@ -1,5 +1,7 @@
 package com.example.demo.model;
 
+import org.springframework.http.HttpStatus;
+
 public class ApiResponse {
     private String message;
     private Object data;
