@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService {
@@ -43,9 +44,7 @@ public class UserService {
         return this.userRepo.save(user);
     }
 
-    /*public List<User> getAllUsers(){
-        return this.userRepo.findAll();
-    }*/
+
     public Page<UserResponseDto> getAllUsers(int page, int size, String sortBy, String direction) {
 
         Sort sort = direction.equalsIgnoreCase("asc")
@@ -125,5 +124,11 @@ public class UserService {
         return ResponseEntity
                 .status(HttpStatus.EXPECTATION_FAILED)
                 .body(new ApiResponse("Invalid Password", data));
+    }
+    public List<UserResponseDto> getAllUsersService() {
+        List<User> users = this.userRepo.findAll();
+        return users.stream()
+                .map(user -> mapper.map(user, UserResponseDto.class))
+                .collect(Collectors.toList());
     }
 }

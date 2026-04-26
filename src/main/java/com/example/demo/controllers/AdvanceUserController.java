@@ -8,10 +8,9 @@ import com.example.demo.model.User;
 import com.example.demo.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class AdvanceUserController {
@@ -31,5 +30,10 @@ public class AdvanceUserController {
     @PostMapping("advance-login-user")
     public ResponseEntity<?> loginAdvanceUser(@Valid @RequestBody LoginRequestDto data){
         return this.userService.loginAdvanceUserService(data);
+    }
+
+    @GetMapping("advance-user")
+    public List<UserResponseDto> users(){
+        return this.userService.getAllUsersService();
     }
 }
