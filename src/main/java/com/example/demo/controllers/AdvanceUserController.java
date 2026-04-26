@@ -36,4 +36,13 @@ public class AdvanceUserController {
     public List<UserResponseDto> users(){
         return this.userService.getAllUsersService();
     }
+    @GetMapping("/admin/data")
+    public String adminApi() {
+        return "Only ADMIN can see this 🔥";
+    }
+
+    @GetMapping("/user/data")
+    public String userApi() {
+        return "USER or ADMIN can see this 👍";
+    }
 }

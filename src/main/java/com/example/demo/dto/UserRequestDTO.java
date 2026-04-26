@@ -6,6 +6,7 @@ public class UserRequestDTO {
     private String name;
     private int age;
     private String email;
+    private String role;
     public UserRequestDTO(){}
 
     public String getName() {
@@ -34,5 +35,12 @@ public class UserRequestDTO {
     }
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getRole() {
+        return role;
+    }
+    public void setRole(String role) {
+        this.role = role;
     }
 }

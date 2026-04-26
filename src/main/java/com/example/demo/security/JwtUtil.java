@@ -1,5 +1,6 @@
 package com.example.demo.security;
 
+import com.example.demo.model.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -14,9 +15,10 @@ public class JwtUtil {
 
     private final String SECRET = "myverystrongsecretkeythatismorethan32charsb";
 
-    public String generateToken(String email){
+    public String generateToken(String email, Role role){
         return Jwts.builder()
                 .setSubject(email)
+                .claim("role", role)   // 👈 ADD THIS
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256) // ✅ FIX
@@ -38,6 +40,10 @@ public class JwtUtil {
         return extractAllClaims(token).getSubject();
     }
 
+    public Role extractRole(String token) {
+        String role = extractAllClaims(token).get("role", String.class);
+        return Role.valueOf(role);
+    }
     public boolean validateToken(String token) {
         try {
             extractAllClaims(token);

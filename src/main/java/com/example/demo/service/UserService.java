@@ -111,7 +111,7 @@ public class UserService {
             //return new ApiResponse("User not found", null);
         }
         if(passwordEncoder.matches(data.getPassword(), userDetail.getPassword())){
-            String token = jwtUtil.generateToken(userDetail.getEmail());
+            String token = jwtUtil.generateToken(userDetail.getEmail(),userDetail.getRole());
 
             UserResponseDto userDto = mapper.map(userDetail, UserResponseDto.class);
 

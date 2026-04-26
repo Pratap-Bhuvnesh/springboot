@@ -18,6 +18,18 @@ public class User {
     @NotBlank(message = "Name is required")
     private String name;
 
+    @NotNull(message = "Role is required")
+    //private String role= "USER";  // "USER" or "ADMIN"
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.GUEST;
+
+   /* @PrePersist
+    public void setDefaultRole() {
+        if (role == null) {
+            role = Role.GUEST;
+        }
+    }*/
+
     @NotBlank(message = "email is required")
     private String email;
 
@@ -70,4 +82,12 @@ public class User {
     public void setPassword(String password){
         this.password = password;
     }
+
+    public Role getRole(){
+        return  role;
+    }
+    public void setRole(Role role){
+        this.role = role;
+    }
+
 }
